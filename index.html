@@ -1,13 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predicta - Student Performance Predictor</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cute Student Portal ✨ - PREDICTA</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <div class="main-wrapper">
+
+    <!-- ================= 1. CUTE SIGN IN / SIGN UP BOX ================= -->
+    <div id="auth-container" class="auth-card">
+      
+      <!-- SIGN IN SECTION -->
+      <div id="signin-section" class="auth-section">
+        <h2 class="pink-title">Predicta</h2>
+        <p class="subtitle">Log in track progress</p>
+        
+        <form id="signin-form">
+          <div class="form-group">
+            <label for="signin-email">Email Address</label>
+            <input type="email" id="signin-email" placeholder="cutie@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signin-pass">Password</label>
+            <input type="password" id="signin-pass" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn primary-pink-btn">Sign In</button>
+        </form>
+        
+        <p class="toggle-text">
+          New here? 
+          <button type="button" id="go-to-signup" class="pink-link">Create Account</button>
+        </p>
+      </div>
+
+      <!-- SIGN UP SECTION -->
+      <div id="signup-section" class="auth-section hidden">
+        <h2 class="pink-title">Join Us ✨</h2>
+        <p class="subtitle">Create your account </p>
+        
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" placeholder="Angel Student" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" placeholder="cutie@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-pass">Password</label>
+            <input type="password" id="signup-pass" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn primary-pink-btn">Sign Up </button>
+        </form>
+        
+        <p class="toggle-text">
+          Already have an account? 
+          <button type="button" id="go-to-signin" class="pink-link">Sign In</button>
+        </p>
+      </div>
+
+    </div>
 
     <!-- BEAUTIFUL CELEBRATION POP-UP -->
     <div id="celebration-popup" class="popup-modal hidden">
@@ -18,7 +74,8 @@
         </div>
     </div>
 
-    <div class="app-container">
+    <!-- ================= 2. MAIN APP CONTAINER (HIDDEN UNTIL LOGIN) ================= -->
+    <div class="app-container hidden" id="app-container">
         <!-- SIDEBAR -->
         <aside class="sidebar">
             <div>
@@ -31,7 +88,6 @@
                     <li class="nav-item" id="nav-students"><a href="#">Students</a></li>
                     <li class="nav-item" id="nav-history"><a href="#">History</a></li>
                     <li class="nav-item" id="nav-analyse"><a href="#">Analyse</a></li>
-</ul>
                 </ul>
             </div>
 
@@ -40,12 +96,15 @@
                     <strong>Our Goal</strong>
                     <p>Empower educators and students to identify potentials and improve academic outcomes.</p>
                 </div>
-                <div class="user-profile">
-                    <div class="avatar">A</div>
-                    <div class="user-info">
-                        <h4>Annu</h4>
-                        <p>Admin</p>
+                <div class="user-profile" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="avatar" id="sidebar-avatar">A</div>
+                        <div class="user-info">
+                            <h4 id="sidebar-user-name">Annu</h4>
+                            <p id="sidebar-user-role">Student</p>
+                        </div>
                     </div>
+                    <button id="logout-btn" title="Log Out" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">🚪</button>
                 </div>
             </div>
         </aside>
@@ -57,7 +116,7 @@
             <div id="dashboard-view" class="view-section">
                 <div class="top-bar">
                     <div class="welcome-text">
-                        <h1>Welcome back, Annu 👋</h1>
+                        <h1>Welcome back, <span id="dash-welcome-name">Annu</span> 👋</h1>
                         <p>Let's predict and improve student performance.</p>
                     </div>
                 </div>
@@ -159,7 +218,7 @@
                 <div class="student-profile-header">
                     <div class="student-meta-card">
                         <h3>Student Name</h3>
-                        <input type="text" id="student-name-input" class="editable-name-field">
+                        <input type="text" id="student-name-input" class="editable-name-field" value="Annu">
                     </div>
                     <div class="student-meta-card">
                         <h3>Active Subjects Count</h3>
@@ -331,172 +390,261 @@
                     </div>
                 </div>
             </div>
-          <!-- SECTION 4: ANALYSE & ATTENDANCE CALENDAR VIEW -->
-<div id="analyse-view" class="view-section hidden">
-    <div class="top-bar">
-        <div class="welcome-text">
-            <h1>Attendance Analytics & Calendar 📅</h1>
-            <p>Mark daily attendance per subject and analyze percentage metrics in real time.</p>
-        </div>
-    </div>
 
-    <!-- ADD SUBJECT & CALENDAR DATE SELECTION -->
-    <div class="predictor-container" style="margin-bottom: 1.5rem;">
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: end;">
-            <div class="form-group">
-                <label for="attendance-subject-input">Add Subject Name</label>
-                <div style="display: flex; gap: 10px;">
-                    <input type="text" id="attendance-subject-input" placeholder="e.g., Data Structures, Operating Systems" style="width: 100%;">
-                    <button class="predict-btn" id="add-attendance-subject-btn" style="white-space: nowrap;">＋ Add Subject</button>
+            <!-- SECTION 4: ANALYSE & ATTENDANCE CALENDAR VIEW -->
+            <div id="analyse-view" class="view-section hidden">
+                <div class="top-bar">
+                    <div class="welcome-text">
+                        <h1>Attendance Analytics 📅</h1>
+                        <p>Mark daily attendance per subject and analyze percentage metrics in real time.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label for="attendance-calendar-date">Select Date (Calendar)</label>
-                <input type="date" id="attendance-calendar-date" style="width: 100%;">
-            </div>
-        </div>
-    </div>
 
-    <!-- SUBJECT-WISE ATTENDANCE ANALYSIS LIST -->
-    <div class="predictor-container">
-        <h3 class="panel-title">Subject Attendance Cards</h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Click 'Present' or 'Absent' to mark status for the selected calendar date.</p>
-        <div id="attendance-cards-container" class="flex-column-gap">
-            <!-- Dynamic Cards Rendered by JS -->
-        </div>
-    </div>
-</div>  
+                <!-- ADD SUBJECT & CALENDAR DATE SELECTION -->
+                <div class="predictor-container" style="margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: end;">
+                        <div class="form-group">
+                            <label for="attendance-subject-input">Add Subject Name</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="attendance-subject-input" placeholder="e.g., Data Structures, Operating Systems" style="width: 100%;">
+                                <button class="predict-btn" id="add-attendance-subject-btn" style="white-space: nowrap;">＋ Add Subject</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendance-calendar-date">Select Date (Calendar)</label>
+                            <input type="date" id="attendance-calendar-date" style="width: 100%;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBJECT-WISE ATTENDANCE ANALYSIS LIST -->
+                <div class="predictor-container">
+                    <h3 class="panel-title">Subject Attendance Cards</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Click 'Present' or 'Absent' to mark status for the selected calendar date.</p>
+                    <div id="attendance-cards-container" class="flex-column-gap">
+                        <!-- Dynamic Cards Rendered by JS -->
+                    </div>
+                </div>
+            </div>  
 
         </main>
     </div>
 
-    <script src="app.js"></script>
-    <!-- COMPLETE WORKING ATTENDANCE & SUBJECT ENGINE -->
-<script>
-  // 1. App Load hote hi Data LocalStorage se uthao (Refresh karne par bhi save rahega)
-  window.studentSubjects = JSON.parse(localStorage.getItem('predicta_subjects')) || [
-      { id: 'sub-1', name: 'Operating System' }
-  ];
-  window.attendanceLogs = JSON.parse(localStorage.getItem('predicta_attendance')) || {};
+  </div>
 
-  // Date picker ko aaj ki date par set karo
-  document.addEventListener("DOMContentLoaded", function() {
-      const dateInput = document.getElementById('attendance-calendar-date');
-      if (dateInput && !dateInput.value) {
-          dateInput.value = new Date().toISOString().split('T')[0];
-      }
-      
-      // Date change hone par cards refresh karo
-      if (dateInput) {
-          dateInput.onchange = renderAttendanceCardsNow;
-      }
+  <!-- AUTHENTICATION & NAVIGATION CONTROLLER SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Toggle Between Sign In and Sign Up Forms
+        const goToSignupBtn = document.getElementById('go-to-signup');
+        const goToSigninBtn = document.getElementById('go-to-signin');
+        const signinSection = document.getElementById('signin-section');
+        const signupSection = document.getElementById('signup-section');
 
-      // Initial Render
-      renderAttendanceCardsNow();
+        if(goToSignupBtn) {
+            goToSignupBtn.onclick = function() {
+                signinSection.classList.add('hidden');
+                signupSection.classList.remove('hidden');
+            };
+        }
 
-      // Button click handler
-      document.querySelectorAll('button').forEach(function(btn) {
-          if (btn.innerText.includes('Add Subject')) {
-              btn.type = 'button';
-              btn.onclick = function(e) {
-                  e.preventDefault();
-                  
-                  var input = document.getElementById('attendance-subject-input') || document.getElementById('new-subject-name');
-                  var subjectName = input ? input.value.trim() : '';
+        if(goToSigninBtn) {
+            goToSigninBtn.onclick = function() {
+                signupSection.classList.add('hidden');
+                signinSection.classList.remove('hidden');
+            };
+        }
 
-                  if (!subjectName) {
-                      alert('Pehle subject ka naam toh likho!');
-                      return;
-                  }
+        // Handle Login / Registration
+        function handleAuthentication(userName) {
+            const name = userName || "Annu";
+            
+            // Set User Details across the app UI
+            const welcomeHeader = document.getElementById('dash-welcome-name');
+            const sidebarUser = document.getElementById('sidebar-user-name');
+            const sidebarAvatar = document.getElementById('sidebar-avatar');
+            const studentInput = document.getElementById('student-name-input');
 
-                  // Naya subject array me daalo
-                  window.studentSubjects.push({ id: 'sub-' + Date.now(), name: subjectName });
+            if(welcomeHeader) welcomeHeader.innerText = name;
+            if(sidebarUser) sidebarUser.innerText = name;
+            if(sidebarAvatar) sidebarAvatar.innerText = name.charAt(0).toUpperCase();
+            if(studentInput) studentInput.value = name;
 
-                  // Memory me save karo
-                  localStorage.setItem('predicta_subjects', JSON.stringify(window.studentSubjects));
+            // Hide Auth Box and Show Main Dashboard Application
+            document.getElementById('auth-container').classList.add('hidden');
+            document.getElementById('app-container').classList.remove('hidden');
+        }
 
-                  // Input box khali karo
-                  if (input) input.value = '';
+        const signinForm = document.getElementById('signin-form');
+        if(signinForm) {
+            signinForm.onsubmit = function(e) {
+                e.preventDefault();
+                const email = document.getElementById('signin-email').value;
+                const nameFromEmail = email.split('@')[0];
+                handleAuthentication(nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1));
+            };
+        }
 
-                  // Cards dobara banao screen par
-                  renderAttendanceCardsNow();
-              };
-          }
-      });
-  });
+        const signupForm = document.getElementById('signup-form');
+        if(signupForm) {
+            signupForm.onsubmit = function(e) {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value;
+                handleAuthentication(name);
+            };
+        }
 
-  // 2. Screen par Cards Banane Aur Show Karne ka Code
-  function renderAttendanceCardsNow() {
-      const container = document.getElementById('attendance-cards-container');
-      const dateInput = document.getElementById('attendance-calendar-date');
-      if (!container) return;
+        // Handle Logout
+        const logoutBtn = document.getElementById('logout-btn');
+        if(logoutBtn) {
+            logoutBtn.onclick = function() {
+                document.getElementById('app-container').classList.add('hidden');
+                document.getElementById('auth-container').classList.remove('hidden');
+            };
+        }
 
-      const selectedDate = (dateInput && dateInput.value) ? dateInput.value : new Date().toISOString().split('T')[0];
-      container.innerHTML = '';
+        // Sidebar View Switching Navigation
+        const navItems = {
+            'nav-dashboard': 'dashboard-view',
+            'nav-students': 'students-view',
+            'nav-history': 'history-view',
+            'nav-analyse': 'analyse-view'
+        };
 
-      if (window.studentSubjects.length === 0) {
-          container.innerHTML = '<p style="color: #6b7280; padding: 10px;">Koi subject nahi hai. Upar se add karo!</p>';
-          return;
-      }
+        Object.keys(navItems).forEach(navId => {
+            const navEl = document.getElementById(navId);
+            if(navEl) {
+                navEl.onclick = function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active status from all links
+                    Object.keys(navItems).forEach(id => {
+                        const item = document.getElementById(id);
+                        if(item) item.classList.remove('active');
+                    });
+                    
+                    // Hide all view sections
+                    Object.values(navItems).forEach(viewId => {
+                        const view = document.getElementById(viewId);
+                        if(view) view.classList.add('hidden');
+                    });
 
-      window.studentSubjects.forEach(function(sub) {
-          // Total Present/Absent calculate karo
-          let present = 0, total = 0;
-          Object.keys(window.attendanceLogs).forEach(function(d) {
-              if (window.attendanceLogs[d][sub.id] === 'present') { present++; total++; }
-              else if (window.attendanceLogs[d][sub.id] === 'absent') { total++; }
-          });
+                    // Activate selected section
+                    navEl.classList.add('active');
+                    const targetView = document.getElementById(navItems[navId]);
+                    if(targetView) targetView.classList.remove('hidden');
+                };
+            }
+        });
+    });
+  </script>
 
-          let pct = total > 0 ? Math.round((present / total) * 100) : 0;
-          let currentStatus = (window.attendanceLogs[selectedDate] && window.attendanceLogs[selectedDate][sub.id]) || '';
+  <!-- ATTENDANCE ENGINE SCRIPT -->
+  <script>
+    window.studentSubjects = JSON.parse(localStorage.getItem('predicta_subjects')) || [
+        { id: 'sub-1', name: 'Operating System' }
+    ];
+    window.attendanceLogs = JSON.parse(localStorage.getItem('predicta_attendance')) || {};
 
-          // Visual Card Item
-          let card = document.createElement('div');
-          card.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 14px; background: #ffffff; border-radius: 10px; margin-bottom: 12px; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.05);";
+    document.addEventListener("DOMContentLoaded", function() {
+        const dateInput = document.getElementById('attendance-calendar-date');
+        if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().split('T')[0];
+        }
+        
+        if (dateInput) {
+            dateInput.onchange = renderAttendanceCardsNow;
+        }
 
-          card.innerHTML = `
-              <div>
-                  <h4 style="margin: 0; font-size: 1.05rem; font-weight: 600;">${sub.name}</h4>
-                  <span style="font-size: 0.85rem; color: #6b7280;">
-                      Attendance: <strong style="color: ${pct >= 75 ? '#10b981' : '#ef4444'}">${pct}%</strong> (${present}/${total} Classes)
-                  </span>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                  <button onclick="markStatus('${selectedDate}', '${sub.id}', 'present')" 
-                          style="padding: 8px 16px; border-radius: 6px; cursor: pointer; border: none; font-weight: 600; 
-                          background: ${currentStatus === 'present' ? '#10b981' : '#e5e7eb'}; 
-                          color: ${currentStatus === 'present' ? '#ffffff' : '#374151'};">
-                      Present
-                  </button>
-                  <button onclick="markStatus('${selectedDate}', '${sub.id}', 'absent')" 
-                          style="padding: 8px 16px; border-radius: 6px; cursor: pointer; border: none; font-weight: 600; 
-                          background: ${currentStatus === 'absent' ? '#ef4444' : '#e5e7eb'}; 
-                          color: ${currentStatus === 'absent' ? '#ffffff' : '#374151'};">
-                      Absent
-                  </button>
-              </div>
-          `;
-          container.appendChild(card);
-      });
-  }
+        renderAttendanceCardsNow();
 
-  // 3. Present / Absent Mark Karne ki Logic
-  window.markStatus = function(dateStr, subId, status) {
-      if (!window.attendanceLogs[dateStr]) window.attendanceLogs[dateStr] = {};
+        const addAttSubBtn = document.getElementById('add-attendance-subject-btn');
+        if (addAttSubBtn) {
+            addAttSubBtn.onclick = function(e) {
+                e.preventDefault();
+                var input = document.getElementById('attendance-subject-input');
+                var subjectName = input ? input.value.trim() : '';
 
-      // Wapas click karne par unmark ho jaye
-      if (window.attendanceLogs[dateStr][subId] === status) {
-          delete window.attendanceLogs[dateStr][subId];
-      } else {
-          window.attendanceLogs[dateStr][subId] = status;
-      }
+                if (!subjectName) {
+                    alert('Pehle subject ka naam toh likho!');
+                    return;
+                }
 
-      // Memory me save karo
-      localStorage.setItem('predicta_attendance', JSON.stringify(window.attendanceLogs));
+                window.studentSubjects.push({ id: 'sub-' + Date.now(), name: subjectName });
+                localStorage.setItem('predicta_subjects', JSON.stringify(window.studentSubjects));
+                if (input) input.value = '';
+                renderAttendanceCardsNow();
+            };
+        }
+    });
 
-      // Screen refresh karo
-      renderAttendanceCardsNow();
-  };
-</script>
+    function renderAttendanceCardsNow() {
+        const container = document.getElementById('attendance-cards-container');
+        const dateInput = document.getElementById('attendance-calendar-date');
+        if (!container) return;
+
+        const selectedDate = (dateInput && dateInput.value) ? dateInput.value : new Date().toISOString().split('T')[0];
+        container.innerHTML = '';
+
+        if (window.studentSubjects.length === 0) {
+            container.innerHTML = '<p style="color: #6b7280; padding: 10px;">Koi subject nahi hai. Upar se add karo!</p>';
+            return;
+        }
+
+        window.studentSubjects.forEach(function(sub) {
+            let present = 0, total = 0;
+            Object.keys(window.attendanceLogs).forEach(function(d) {
+                if (window.attendanceLogs[d][sub.id] === 'present') { present++; total++; }
+                else if (window.attendanceLogs[d][sub.id] === 'absent') { total++; }
+            });
+
+            let pct = total > 0 ? Math.round((present / total) * 100) : 0;
+            let currentStatus = (window.attendanceLogs[selectedDate] && window.attendanceLogs[selectedDate][sub.id]) || '';
+
+            let card = document.createElement('div');
+            card.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 14px; background: #ffffff; border-radius: 10px; margin-bottom: 12px; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.05);";
+
+            card.innerHTML = `
+                <div>
+                    <h4 style="margin: 0; font-size: 1.05rem; font-weight: 600;">${sub.name}</h4>
+                    <span style="font-size: 0.85rem; color: #6b7280;">
+                        Attendance: <strong style="color: ${pct >= 75 ? '#10b981' : '#ef4444'}">${pct}%</strong> (${present}/${total} Classes)
+                    </span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="markStatus('${selectedDate}', '${sub.id}', 'present')" 
+                            style="padding: 8px 16px; border-radius: 6px; cursor: pointer; border: none; font-weight: 600; 
+                            background: ${currentStatus === 'present' ? '#10b981' : '#e5e7eb'}; 
+                            color: ${currentStatus === 'present' ? '#ffffff' : '#374151'};">
+                        Present
+                    </button>
+                    <button onclick="markStatus('${selectedDate}', '${sub.id}', 'absent')" 
+                            style="padding: 8px 16px; border-radius: 6px; cursor: pointer; border: none; font-weight: 600; 
+                            background: ${currentStatus === 'absent' ? '#ef4444' : '#e5e7eb'}; 
+                            color: ${currentStatus === 'absent' ? '#ffffff' : '#374151'};">
+                        Absent
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.markStatus = function(dateStr, subId, status) {
+        if (!window.attendanceLogs[dateStr]) window.attendanceLogs[dateStr] = {};
+
+        if (window.attendanceLogs[dateStr][subId] === status) {
+            delete window.attendanceLogs[dateStr][subId];
+        } else {
+            window.attendanceLogs[dateStr][subId] = status;
+        }
+
+        localStorage.setItem('predicta_attendance', JSON.stringify(window.attendanceLogs));
+        renderAttendanceCardsNow();
+    };
+  </script>
+
+  <script src="app.js"></script>
+
 </body>
 </html>
